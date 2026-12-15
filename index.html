@@ -73,8 +73,8 @@
         </div>
 
         <!-- Abstract lifecycle visual -->
-        <div class="hero-visual reveal" aria-hidden="true">
-          <svg viewBox="-30 0 620 520" class="orbit" role="presentation">
+        <div class="hero-visual reveal">
+          <svg viewBox="-30 0 620 520" class="orbit" role="group" aria-label="Compensation lifecycle: select a stage to see my experience there">
             <defs>
               <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#56c7cf" stop-opacity="0.16"/>
@@ -86,10 +86,14 @@
             <circle cx="280" cy="260" r="120" class="ring ring-mid"/>
             <circle cx="280" cy="260" r="175" class="ring-progress"/>
             <circle cx="280" cy="260" r="62" class="core"/>
-            <text x="280" y="254" class="core-label">Revenue</text>
-            <text x="280" y="274" class="core-label">Strategy</text>
+            <text x="280" y="254" class="core-label" id="core-l1" aria-hidden="true">Revenue</text>
+            <text x="280" y="274" class="core-label" id="core-l2" aria-hidden="true">Strategy</text>
             <g class="nodes"></g>
           </svg>
+          <div class="orbit-detail" id="orbit-detail" aria-live="polite">
+            <p class="orbit-detail-step" id="orbit-step">Tap any stage</p>
+            <p class="orbit-detail-text" id="orbit-text">See what I've done across each part of the revenue and compensation lifecycle.</p>
+          </div>
         </div>
       </div>
 
