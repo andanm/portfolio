@@ -24,6 +24,31 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Icon sprite (used via <svg><use href="#i-name"/></svg>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v6"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.3 2 5 5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><rect x="4" y="12" width="3.5" height="8" rx="1"/><rect x="10.25" y="7" width="3.5" height="13" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V6h4l1 14H3z"/><path d="M7 17h2M12 17h2"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 01-.5-8A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7z"/></symbol>
+      <symbol id="i-ad" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M7 14l2-5 2 5M7.7 12.5h2.6M14 9v5h1.5a2.5 2.5 0 000-5H14z"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 12h18"/></symbol>
+      <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></symbol>
+    </defs>
+  </svg>
+
   <!-- ============================ HEADER ============================ -->
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Primary">
@@ -126,44 +151,66 @@
         <div class="section-head reveal">
           <p class="section-kicker">01 — About</p>
           <h2 class="section-title" id="about-title">Strategy, connected to execution.</h2>
+          <p class="section-sub">GTM, Revenue Operations and Sales Compensation professional, translating commercial objectives into scalable incentive structures, operating frameworks and data-driven execution.</p>
         </div>
 
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p class="lead">I am a GTM, Revenue Operations, and Sales Compensation professional with nearly 8 years of experience across B2B SaaS, AdTech, digital advertising, manufacturing, and commercial operations.</p>
-            <p>I work at the intersection of GTM Strategy, Revenue Planning, Sales Compensation, and Revenue Operations — translating commercial objectives into scalable incentive structures, operating frameworks, and data-driven execution.</p>
-            <p>My career has progressed from <strong>New Product Development</strong> and <strong>Business Development analytics</strong> into <strong>Sales Compensation</strong>, <strong>GTM planning</strong>, incentive strategy, governance, and <strong>Revenue Operations</strong>.</p>
-            <p>I have partnered closely with Sales Leadership, Finance, FP&amp;A, RevOps, Legal, HR/People, Sales Operations, and business systems teams to build compensation frameworks that work not only in plan design, but also through data, calculations, controls, systems, and payout.</p>
-          </div>
+        <!-- Industries -->
+        <ul class="industry-row reveal" aria-label="Industries">
+          <li><svg class="ico"><use href="#i-cloud"/></svg>B2B SaaS</li>
+          <li><svg class="ico"><use href="#i-ad"/></svg>AdTech</li>
+          <li><svg class="ico"><use href="#i-trend"/></svg>Digital Advertising</li>
+          <li><svg class="ico"><use href="#i-factory"/></svg>Manufacturing</li>
+          <li><svg class="ico"><use href="#i-briefcase"/></svg>Commercial Operations</li>
+        </ul>
 
-          <aside class="about-card reveal" aria-label="Career path at a glance">
-            <p class="about-card-title">Career path</p>
-            <ol class="mini-path">
-              <li><span>INDO-MIM</span>New Product Development &amp; Business Development Analytics</li>
-              <li><span>Kaseya</span>Sales Compensation &amp; Analytics</li>
-              <li><span>Mindtickle</span>GTM Planning &amp; Sales Compensation Strategy</li>
-              <li><span>InMobi</span>Compensation &amp; Revenue Operations</li>
-            </ol>
-          </aside>
+        <div class="about-visuals">
+          <!-- Career timeline (Gantt) -->
+          <figure class="viz-card reveal" aria-labelledby="gantt-cap">
+            <figcaption class="viz-title" id="gantt-cap">Career at a glance</figcaption>
+            <div class="gantt">
+              <div class="g-row"><span class="g-label"><b>INDO-MIM</b>New Product Development</span><span class="g-track"><span class="g-bar g1" style="--l:0%;--w:12.5%"></span></span></div>
+              <div class="g-row"><span class="g-label"><b>INDO-MIM</b>Business Development Analytics</span><span class="g-track"><span class="g-bar g2" style="--l:12.5%;--w:41.7%"></span></span></div>
+              <div class="g-row"><span class="g-label"><b>Kaseya</b>Sales Compensation &amp; Analytics</span><span class="g-track"><span class="g-bar g3" style="--l:53.1%;--w:16.7%"></span></span></div>
+              <div class="g-row"><span class="g-label"><b>Mindtickle</b>GTM Planning &amp; Comp Strategy</span><span class="g-track"><span class="g-bar g4" style="--l:68.8%;--w:22.9%"></span></span></div>
+              <div class="g-row"><span class="g-label"><b>InMobi</b>Compensation &amp; Revenue Ops</span><span class="g-track"><span class="g-bar g5 g-now" style="--l:91.7%;--w:8.3%"></span></span></div>
+              <div class="g-axis" aria-hidden="true"><span></span><span class="g-ticks"><i>2019</i><i>2020</i><i>2021</i><i>2022</i><i>2023</i><i>2024</i><i>2025</i><i>2026</i></span></div>
+            </div>
+          </figure>
+
+          <!-- Partner hub -->
+          <figure class="viz-card reveal" aria-labelledby="hub-cap">
+            <figcaption class="viz-title" id="hub-cap">Who I partner with</figcaption>
+            <div class="hub">
+              <span class="hub-node">Sales Leadership</span>
+              <span class="hub-node">Finance</span>
+              <span class="hub-node">FP&amp;A</span>
+              <span class="hub-node">Legal</span>
+              <span class="hub-center"><svg class="ico"><use href="#i-link"/></svg>Sales Comp &amp; GTM</span>
+              <span class="hub-node">RevOps</span>
+              <span class="hub-node">HR / People</span>
+              <span class="hub-node">Sales Operations</span>
+              <span class="hub-node">Business Systems</span>
+            </div>
+          </figure>
         </div>
 
         <!-- Lifecycle process flow -->
         <div class="lifecycle reveal">
           <div class="lifecycle-head">
             <h3>The complete compensation operating chain</h3>
-            <p>I don't view Sales Compensation as an isolated payout process. I look at the full chain — and evaluate compensation from both a strategic design and an operational implementation perspective.</p>
+            <p>I look at compensation from strategic design through to operational implementation.</p>
           </div>
           <ol class="flow">
-            <li class="flow-step"><span class="flow-num">01</span><span class="flow-name">Business Strategy</span><span class="flow-q">What outcomes is the organization trying to drive?</span></li>
-            <li class="flow-step"><span class="flow-num">02</span><span class="flow-name">Revenue Targets</span><span class="flow-q">What revenue does the business need to deliver?</span></li>
-            <li class="flow-step"><span class="flow-num">03</span><span class="flow-name">GTM Planning</span><span class="flow-q">What capacity, roles and coverage are required?</span></li>
-            <li class="flow-step"><span class="flow-num">04</span><span class="flow-name">Quotas</span><span class="flow-q">How should success be measured?</span></li>
-            <li class="flow-step"><span class="flow-num">05</span><span class="flow-name">Incentive Design</span><span class="flow-q">How should performance translate into compensation?</span></li>
-            <li class="flow-step"><span class="flow-num">06</span><span class="flow-name">Policy &amp; Governance</span><span class="flow-q">What rules make the framework consistent and defensible?</span></li>
-            <li class="flow-step"><span class="flow-num">07</span><span class="flow-name">Data &amp; Systems</span><span class="flow-q">Where will performance and revenue information come from?</span></li>
-            <li class="flow-step"><span class="flow-num">08</span><span class="flow-name">Calculation &amp; Validation</span><span class="flow-q">Can the plan be calculated accurately and repeatedly?</span></li>
-            <li class="flow-step"><span class="flow-num">09</span><span class="flow-name">Payout</span><span class="flow-q">Can the output become accurate, payroll-ready compensation?</span></li>
-            <li class="flow-step"><span class="flow-num">10</span><span class="flow-name">Reporting &amp; Analysis</span><span class="flow-q">What do attainment and payouts tell us about GTM performance and plan effectiveness?</span></li>
+            <li class="flow-step"><span class="flow-num">01</span><svg class="ico flow-ico"><use href="#i-target"/></svg><span class="flow-name">Business Strategy</span><span class="flow-q">What outcomes is the organization trying to drive?</span></li>
+            <li class="flow-step"><span class="flow-num">02</span><svg class="ico flow-ico"><use href="#i-trend"/></svg><span class="flow-name">Revenue Targets</span><span class="flow-q">What revenue does the business need to deliver?</span></li>
+            <li class="flow-step"><span class="flow-num">03</span><svg class="ico flow-ico"><use href="#i-layers"/></svg><span class="flow-name">GTM Planning</span><span class="flow-q">What capacity, roles and coverage are required?</span></li>
+            <li class="flow-step"><span class="flow-num">04</span><svg class="ico flow-ico"><use href="#i-target"/></svg><span class="flow-name">Quotas</span><span class="flow-q">How should success be measured?</span></li>
+            <li class="flow-step"><span class="flow-num">05</span><svg class="ico flow-ico"><use href="#i-users"/></svg><span class="flow-name">Incentive Design</span><span class="flow-q">How should performance translate into pay?</span></li>
+            <li class="flow-step"><span class="flow-num">06</span><svg class="ico flow-ico"><use href="#i-shield"/></svg><span class="flow-name">Policy &amp; Governance</span><span class="flow-q">What rules keep it consistent and defensible?</span></li>
+            <li class="flow-step"><span class="flow-num">07</span><svg class="ico flow-ico"><use href="#i-db"/></svg><span class="flow-name">Data &amp; Systems</span><span class="flow-q">Where will performance data come from?</span></li>
+            <li class="flow-step"><span class="flow-num">08</span><svg class="ico flow-ico"><use href="#i-calc"/></svg><span class="flow-name">Calculation &amp; Validation</span><span class="flow-q">Can it be calculated accurately and repeatedly?</span></li>
+            <li class="flow-step"><span class="flow-num">09</span><svg class="ico flow-ico"><use href="#i-cash"/></svg><span class="flow-name">Payout</span><span class="flow-q">Is the output payroll-ready?</span></li>
+            <li class="flow-step"><span class="flow-num">10</span><svg class="ico flow-ico"><use href="#i-chart"/></svg><span class="flow-name">Reporting &amp; Analysis</span><span class="flow-q">What do attainment and payouts tell us?</span></li>
           </ol>
         </div>
       </div>
@@ -177,19 +224,25 @@
           <h2 class="section-title" id="exp-title">Professional experience</h2>
         </div>
 
-        <div class="timeline">
+        <div class="xp-grid">
           <!-- InMobi -->
-          <article class="role reveal">
-            <div class="role-meta">
-              <p class="role-dates">May 2026 – Present</p>
-              <p class="role-loc">Bengaluru, India</p>
-            </div>
-            <div class="role-body">
-              <header>
-                <h3 class="role-company">InMobi Advertising</h3>
-                <p class="role-title">Lead – Compensation, Revenue Operations</p>
-              </header>
-              <p class="role-summary">Lead compensation strategy, governance, and operational execution within Revenue Operations, supporting the evolution of Sales Incentive Programs across the AdTech and digital advertising business.</p>
+          <article class="xp reveal">
+            <header class="xp-head">
+              <div>
+                <h3 class="xp-co">InMobi Advertising</h3>
+                <p class="xp-role">Lead – Compensation, Revenue Operations</p>
+              </div>
+              <p class="xp-when"><span class="xp-now">Current</span>May 2026 – Present<br><span>Bengaluru, India</span></p>
+            </header>
+            <p class="xp-line">Compensation strategy, governance and execution within Revenue Operations.</p>
+            <ul class="tiles">
+              <li><svg class="ico"><use href="#i-target"/></svg>Sales Incentive Program optimization</li>
+              <li><svg class="ico"><use href="#i-shield"/></svg>Payout rules &amp; compensation policy</li>
+              <li><svg class="ico"><use href="#i-calc"/></svg>Attainment, calculations &amp; payouts</li>
+              <li><svg class="ico"><use href="#i-db"/></svg>Salesforce &amp; comp-system data</li>
+            </ul>
+            <details class="xp-more">
+              <summary>View responsibilities</summary>
               <ul class="role-list">
                 <li>Lead the review and optimization of Sales Incentive Programs, aligned to GTM roles, revenue objectives and business priorities.</li>
                 <li>Design and refine compensation frameworks, payout methodologies, performance measures and incentive mechanics.</li>
@@ -198,22 +251,29 @@
                 <li>Define and validate source-data requirements across Salesforce, reporting environments and compensation systems; support system implementation and automation.</li>
                 <li>Drive alignment between plan rules, source data, calculation logic and payout execution, improving standardization, controls and scalability.</li>
               </ul>
-              <ul class="chips" aria-label="Focus areas"><li>Compensation Strategy</li><li>Governance</li><li>Revenue Operations</li><li>Systems &amp; Data</li></ul>
-            </div>
+            </details>
           </article>
 
           <!-- Mindtickle -->
-          <article class="role reveal">
-            <div class="role-meta">
-              <p class="role-dates">July 2024 – April 2026</p>
-              <p class="role-loc">Bengaluru, India</p>
-            </div>
-            <div class="role-body">
-              <header>
-                <h3 class="role-company">Mindtickle</h3>
-                <p class="role-title">Senior GTM Analyst</p>
-              </header>
-              <p class="role-summary">Worked across GTM planning, Sales Compensation strategy, incentive governance, quota planning, revenue alignment, executive reporting and compensation-process automation.</p>
+          <article class="xp reveal">
+            <header class="xp-head">
+              <div>
+                <h3 class="xp-co">Mindtickle</h3>
+                <p class="xp-role">Senior GTM Analyst</p>
+              </div>
+              <p class="xp-when">July 2024 – April 2026<br><span>Bengaluru, India</span></p>
+            </header>
+            <p class="xp-line">GTM planning, compensation strategy, governance and automation.</p>
+            <ul class="tiles">
+              <li><svg class="ico"><use href="#i-layers"/></svg>GTM capacity planning</li>
+              <li><svg class="ico"><use href="#i-target"/></svg>Quota deployment</li>
+              <li><svg class="ico"><use href="#i-users"/></svg>Comp plans: Sales, Pre-Sales, BDR, SC</li>
+              <li><svg class="ico"><use href="#i-link"/></svg>ARR reconciliation with Finance</li>
+              <li><svg class="ico"><use href="#i-chart"/></svg>Executive reporting &amp; QBRs</li>
+              <li><svg class="ico"><use href="#i-gear"/></svg>SIP documentation automation</li>
+            </ul>
+            <details class="xp-more">
+              <summary>View responsibilities</summary>
               <ul class="role-list">
                 <li>Managed end-to-end Sales Compensation planning and governance across GTM functions — Sales, Pre-Sales, BDR, Solution Consulting and related roles.</li>
                 <li>Led GTM capacity-planning and quota-deployment activities during fiscal planning cycles.</li>
@@ -222,22 +282,27 @@
                 <li>Partnered with Finance on ARR reconciliation; developed executive reporting and QBR insights.</li>
                 <li>Standardized SIP documentation and governance, and built automation to improve accuracy, consistency and scalability.</li>
               </ul>
-              <ul class="chips" aria-label="Focus areas"><li>GTM Planning</li><li>Quota Deployment</li><li>Incentive Strategy</li><li>Automation</li></ul>
-            </div>
+            </details>
           </article>
 
           <!-- Kaseya -->
-          <article class="role reveal">
-            <div class="role-meta">
-              <p class="role-dates">April 2023 – July 2024</p>
-              <p class="role-loc">Bengaluru, India</p>
-            </div>
-            <div class="role-body">
-              <header>
-                <h3 class="role-company">Kaseya</h3>
-                <p class="role-title">Sales Compensation Analyst</p>
-              </header>
-              <p class="role-summary">Specialized in global Sales Compensation operations, compensation analytics, commission validation, payout reporting, controls and incentive effectiveness.</p>
+          <article class="xp reveal">
+            <header class="xp-head">
+              <div>
+                <h3 class="xp-co">Kaseya</h3>
+                <p class="xp-role">Sales Compensation Analyst</p>
+              </div>
+              <p class="xp-when">April 2023 – July 2024<br><span>Bengaluru, India</span></p>
+            </header>
+            <div class="xp-stat"><span class="xp-stat-v">150+</span><span class="xp-stat-l">sales professionals supported through global Sales Compensation operations</span></div>
+            <ul class="tiles">
+              <li><svg class="ico"><use href="#i-calc"/></svg>Commission validation</li>
+              <li><svg class="ico"><use href="#i-shield"/></svg>Controls &amp; audit frameworks</li>
+              <li><svg class="ico"><use href="#i-search"/></svg>Quota &amp; comp-effectiveness analysis</li>
+              <li><svg class="ico"><use href="#i-chart"/></svg>Power BI reporting</li>
+            </ul>
+            <details class="xp-more">
+              <summary>View responsibilities</summary>
               <ul class="role-list">
                 <li>Supported Sales Compensation governance for 150+ sales professionals.</li>
                 <li>Managed and validated commission calculations and payout-related information.</li>
@@ -245,41 +310,39 @@
                 <li>Implemented validation controls and audit frameworks; investigated discrepancies and payout exceptions.</li>
                 <li>Partnered with Sales and Finance for transparent, accurate compensation administration, using Power BI to improve reporting and performance visibility.</li>
               </ul>
-              <ul class="chips" aria-label="Focus areas"><li>Commission Validation</li><li>Controls</li><li>Power BI</li><li>Analytics</li></ul>
-            </div>
+            </details>
           </article>
 
           <!-- INDO-MIM -->
-          <article class="role reveal">
-            <div class="role-meta">
-              <p class="role-dates">2019 – April 2023</p>
-              <p class="role-loc">India</p>
-            </div>
-            <div class="role-body">
-              <header>
-                <h3 class="role-company">INDO-MIM Limited</h3>
-                <p class="role-title">Two roles</p>
-              </header>
-
-              <div class="subrole">
-                <p class="subrole-head"><strong>Business Analyst – Business Development</strong><span>2020 – April 2023</span></p>
-                <ul class="role-list">
-                  <li>Analyzed sales, RFQ, customer, shipment and market data to identify commercial patterns, customer opportunities and conversion gaps.</li>
-                  <li>Conducted B2B prospect and market research, including European-market opportunities.</li>
-                  <li>Supported Business Development across Automotive, Medical, Aerospace and Defense.</li>
-                  <li>Built reports and management presentations to support business-development and process-improvement recommendations.</li>
-                </ul>
+          <article class="xp reveal">
+            <header class="xp-head">
+              <div>
+                <h3 class="xp-co">INDO-MIM Limited</h3>
+                <p class="xp-role">Business Analyst – Business Development<br><span class="xp-role-2">New Product Development</span></p>
               </div>
-
-              <div class="subrole">
-                <p class="subrole-head"><strong>New Product Development</strong><span>2019</span></p>
-                <ul class="role-list">
-                  <li>Supported New Product Development activities and customer requirements.</li>
-                  <li>Worked across Product Development, Quality, Production and related operational functions, building an understanding of manufacturing processes and operational dependencies.</li>
-                </ul>
-              </div>
-              <ul class="chips" aria-label="Focus areas"><li>Commercial Analytics</li><li>Business Development</li><li>Product Development</li></ul>
-            </div>
+              <p class="xp-when">2020 – April 2023<br><span>2019</span></p>
+            </header>
+            <ul class="tiles">
+              <li><svg class="ico"><use href="#i-search"/></svg>Sales, RFQ &amp; customer data analysis</li>
+              <li><svg class="ico"><use href="#i-globe"/></svg>B2B &amp; European market research</li>
+              <li><svg class="ico"><use href="#i-factory"/></svg>Automotive · Medical · Aerospace · Defense</li>
+              <li><svg class="ico"><use href="#i-gear"/></svg>New Product Development (2019)</li>
+            </ul>
+            <details class="xp-more">
+              <summary>View responsibilities</summary>
+              <p class="subrole-head"><strong>Business Analyst – Business Development</strong><span>2020 – April 2023</span></p>
+              <ul class="role-list">
+                <li>Analyzed sales, RFQ, customer, shipment and market data to identify commercial patterns, customer opportunities and conversion gaps.</li>
+                <li>Conducted B2B prospect and market research, including European-market opportunities.</li>
+                <li>Supported Business Development across Automotive, Medical, Aerospace and Defense.</li>
+                <li>Built reports and management presentations to support business-development and process-improvement recommendations.</li>
+              </ul>
+              <p class="subrole-head"><strong>New Product Development</strong><span>2019</span></p>
+              <ul class="role-list">
+                <li>Supported New Product Development activities and customer requirements.</li>
+                <li>Worked across Product Development, Quality, Production and related operational functions.</li>
+              </ul>
+            </details>
           </article>
         </div>
       </div>
@@ -344,7 +407,7 @@
         <div class="section-head reveal">
           <p class="section-kicker">04 — Work</p>
           <h2 class="section-title" id="projects-title">Featured projects</h2>
-          <p class="section-sub">Selected case studies across incentive strategy, governance, automation, analytics and commercial insight.</p>
+          <p class="section-sub">Tap any project to open the full case study.</p>
         </div>
 
         <div class="projects-grid">
@@ -352,8 +415,14 @@
             <div class="p-top"><span class="p-num">01</span><span class="p-company">InMobi</span></div>
             <h3 class="p-title">GTM Sales Incentive Program Design &amp; Optimization</h3>
             <p class="p-theme">Strategy + Governance + Revenue Operations</p>
-            <p class="p-desc">Reviewing and transforming Sales Incentive Programs in an AdTech environment — connecting compensation design with GTM priorities, policy, data, systems and operational requirements.</p>
-            <ul class="chips"><li>Incentive structure assessment</li><li>Performance measure alignment</li><li>Payout methodology</li><li>Policy review</li><li>Governance &amp; controls</li><li>Data &amp; systems alignment</li><li>Operational standardization</li></ul>
+            <ol class="mini-chain" aria-label="Scope of the project">
+              <li><svg class="ico"><use href="#i-target"/></svg>Incentive structure</li>
+              <li><svg class="ico"><use href="#i-trend"/></svg>Performance measures</li>
+              <li><svg class="ico"><use href="#i-calc"/></svg>Payout methodology</li>
+              <li><svg class="ico"><use href="#i-shield"/></svg>Policy &amp; governance</li>
+              <li><svg class="ico"><use href="#i-db"/></svg>Data &amp; systems</li>
+              <li><svg class="ico"><use href="#i-gear"/></svg>Standardization</li>
+            </ol>
             <button class="btn btn-link" data-case="cs-inmobi">View Case Study <span aria-hidden="true">→</span></button>
           </article>
 
@@ -361,8 +430,12 @@
             <div class="p-top"><span class="p-num">02</span><span class="p-company">Mindtickle</span></div>
             <h3 class="p-title">GTM Compensation Strategy &amp; Sales Incentive Optimization</h3>
             <p class="p-theme">GTM Planning + Incentive Strategy</p>
-            <p class="p-desc">Building a structured, market-informed GTM compensation framework for the following fiscal year, across seller archetypes and supporting GTM roles.</p>
-            <ul class="chips"><li>Historical payout analysis</li><li>SaaS benchmarking</li><li>Pay mix</li><li>Role segmentation</li><li>Weightage modelling</li><li>Finance &amp; HR collaboration</li></ul>
+            <div class="mini-seg" aria-label="Roles covered">
+              <p class="mini-cap">Incentive weightages modelled for</p>
+              <div class="seg-row"><span>New Logo</span><span>Expansion</span><span>Hybrid</span></div>
+              <p class="mini-cap">Extended to</p>
+              <div class="seg-row seg-row-2"><span>Pre-Sales</span><span>BDR</span><span>Solution Consulting</span></div>
+            </div>
             <button class="btn btn-link" data-case="cs-mt-strategy">View Case Study <span aria-hidden="true">→</span></button>
           </article>
 
@@ -370,8 +443,15 @@
             <div class="p-top"><span class="p-num">03</span><span class="p-company">Mindtickle</span></div>
             <h3 class="p-title">Sales Compensation Plan Documentation Automation</h3>
             <p class="p-theme">Automation + Scalability</p>
-            <p class="p-desc">A refresh-based process connecting compensation data to employee-specific plan documents — <strong>21 documents</strong> maintained from standardized source data.</p>
-            <ul class="chips"><li>Excel</li><li>Google Sheets</li><li>Google Docs</li><li>Automated updates</li><li>Standardized documentation</li></ul>
+            <div class="mini-flow" aria-label="Automation flow: Excel to Google Sheets to Google Docs, 21 documents">
+              <span class="mf-step"><svg class="ico"><use href="#i-calc"/></svg>Excel</span>
+              <span class="mf-arrow" aria-hidden="true"></span>
+              <span class="mf-step"><svg class="ico"><use href="#i-chart"/></svg>Sheets</span>
+              <span class="mf-arrow" aria-hidden="true"></span>
+              <span class="mf-step"><svg class="ico"><use href="#i-doc"/></svg>Docs</span>
+              <span class="mf-arrow" aria-hidden="true"></span>
+              <span class="mf-out"><b>21</b>plan documents</span>
+            </div>
             <button class="btn btn-link" data-case="cs-mt-automation">View Case Study <span aria-hidden="true">→</span></button>
           </article>
 
@@ -379,8 +459,14 @@
             <div class="p-top"><span class="p-num">04</span><span class="p-company">Kaseya</span></div>
             <h3 class="p-title">Sales Commission Optimization &amp; Power BI Analytics</h3>
             <p class="p-theme">Compensation Analytics + Visualization</p>
-            <p class="p-desc">Structured commission logic and interactive Power BI reporting to improve payout transparency, exception detection and decision support.</p>
-            <ul class="chips"><li>Commission logic</li><li>Data consolidation</li><li>Power BI dashboards</li><li>Payout reconciliation</li><li>Payout simulation</li><li>Management reporting</li></ul>
+            <div class="mini-flow" aria-label="Data flow: sales and commission data to calculation logic to Power BI dashboards">
+              <span class="mf-step"><svg class="ico"><use href="#i-db"/></svg>Sales + commission data</span>
+              <span class="mf-arrow" aria-hidden="true"></span>
+              <span class="mf-step"><svg class="ico"><use href="#i-calc"/></svg>Calculation logic</span>
+              <span class="mf-arrow" aria-hidden="true"></span>
+              <span class="mf-out mf-out-icon"><svg class="ico"><use href="#i-chart"/></svg>Power BI dashboards</span>
+            </div>
+            <ul class="chips chips-sm"><li>Reconciliation</li><li>Exceptions</li><li>Payout simulation</li><li>Management reporting</li></ul>
             <button class="btn btn-link" data-case="cs-kaseya-pbi">View Case Study <span aria-hidden="true">→</span></button>
           </article>
 
@@ -388,11 +474,11 @@
             <div class="p-top"><span class="p-num">05</span><span class="p-company">INDO-MIM</span></div>
             <h3 class="p-title">RFQ Conversion &amp; Client Onboarding Analysis</h3>
             <p class="p-theme">Commercial Analytics + Business Development</p>
-            <div class="p-stat">
-              <div><span class="p-stat-v">100+</span><span class="p-stat-l">RFQs per month</span></div>
-              <div><span class="p-stat-v">&lt;10%</span><span class="p-stat-l">client onboarding</span></div>
+            <div class="mini-funnel" aria-label="Business problem: over 100 RFQs per month, under 10 percent client onboarding">
+              <div class="mfun-row"><span class="mfun-bar" style="--w:100%"></span><span class="mfun-txt"><b>100+</b> RFQs / month</span></div>
+              <div class="mfun-row"><span class="mfun-bar mfun-bar-sm" style="--w:9%"></span><span class="mfun-txt"><b>&lt;10%</b> onboarded</span></div>
             </div>
-            <p class="p-desc">Analyzing historical RFQ data, conversion patterns and commercial bottlenecks to understand what limited progression from RFQ to onboarded client.</p>
+            <p class="p-desc">Identified the bottlenecks between quotation and client onboarding.</p>
             <button class="btn btn-link" data-case="cs-rfq">View Case Study <span aria-hidden="true">→</span></button>
           </article>
         </div>
@@ -403,21 +489,21 @@
         </div>
         <div class="more-grid">
           <article class="m-card reveal">
+            <svg class="ico m-ico"><use href="#i-shield"/></svg>
             <p class="m-company">Mindtickle</p>
             <h4>SIP Terms &amp; Conditions and GTM Rollout</h4>
-            <p>Compensation policy, Finance and Legal partnership, governance, documentation and GTM rollout.</p>
             <button class="btn btn-link btn-link-sm" data-case="cs-mt-tnc">Read more <span aria-hidden="true">→</span></button>
           </article>
           <article class="m-card reveal">
+            <svg class="ico m-ico"><use href="#i-chart"/></svg>
             <p class="m-company">Kaseya</p>
             <h4>Monthly Commissions Overview &amp; Strategic Insights</h4>
-            <p>Power BI-based commission reporting, trend analysis, exception visibility and leadership reporting.</p>
             <button class="btn btn-link btn-link-sm" data-case="cs-kaseya-monthly">Read more <span aria-hidden="true">→</span></button>
           </article>
           <article class="m-card reveal">
+            <svg class="ico m-ico"><use href="#i-trend"/></svg>
             <p class="m-company">INDO-MIM</p>
             <h4>COVID-19 Sales Impact Analysis</h4>
-            <p>Commercial analysis of sales, revenue, customer demand and business disruption between March and December 2020.</p>
             <button class="btn btn-link btn-link-sm" data-case="cs-covid">Read more <span aria-hidden="true">→</span></button>
           </article>
         </div>
@@ -429,30 +515,40 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="section-kicker">05 — Journey</p>
-          <h2 class="section-title" id="journey-title">From Product Development to GTM &amp; Revenue Operations</h2>
-          <p class="section-sub">My career has not followed a single narrow path. Each step added another layer to how I understand commercial execution.</p>
+          <h2 class="section-title" id="journey-title">Each role added a new dimension</h2>
+          <p class="section-sub">From Product Development to GTM &amp; Revenue Operations.</p>
         </div>
 
         <ol class="journey">
           <li class="j-step reveal">
             <span class="j-year">2019</span>
-            <div class="j-body"><p class="j-co">INDO-MIM</p><h3>New Product Development</h3><p>Started close to products, manufacturing, processes and customer requirements.</p></div>
+            <div class="j-body"><p class="j-co">INDO-MIM</p><h3>New Product Development</h3>
+              <p class="j-adds"><svg class="ico"><use href="#i-factory"/></svg>Products &amp; processes</p>
+              <span class="j-stack" aria-hidden="true"><i></i></span></div>
           </li>
           <li class="j-step reveal">
             <span class="j-year">2020–2023</span>
-            <div class="j-body"><p class="j-co">INDO-MIM</p><h3>Business Development &amp; Commercial Analytics</h3><p>Moved closer to customers and revenue through market analysis, RFQ conversion, sales analysis and Business Development.</p></div>
+            <div class="j-body"><p class="j-co">INDO-MIM</p><h3>Business Development &amp; Commercial Analytics</h3>
+              <p class="j-adds"><svg class="ico"><use href="#i-users"/></svg>Customers &amp; revenue</p>
+              <span class="j-stack" aria-hidden="true"><i></i><i></i></span></div>
           </li>
           <li class="j-step reveal">
             <span class="j-year">2023–2024</span>
-            <div class="j-body"><p class="j-co">Kaseya</p><h3>Sales Compensation &amp; Analytics</h3><p>Specialized in the relationship between sales performance, quotas, commissions, controls and incentive outcomes.</p></div>
+            <div class="j-body"><p class="j-co">Kaseya</p><h3>Sales Compensation &amp; Analytics</h3>
+              <p class="j-adds"><svg class="ico"><use href="#i-calc"/></svg>Quotas, commissions &amp; controls</p>
+              <span class="j-stack" aria-hidden="true"><i></i><i></i><i></i></span></div>
           </li>
           <li class="j-step reveal">
             <span class="j-year">2024–2026</span>
-            <div class="j-body"><p class="j-co">Mindtickle</p><h3>GTM Compensation Strategy &amp; Planning</h3><p>Expanded into capacity planning, quota deployment, incentive design, benchmarking, compensation governance, revenue alignment and GTM rollout.</p></div>
+            <div class="j-body"><p class="j-co">Mindtickle</p><h3>GTM Compensation Strategy &amp; Planning</h3>
+              <p class="j-adds"><svg class="ico"><use href="#i-layers"/></svg>Capacity, quotas &amp; incentive design</p>
+              <span class="j-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
           </li>
           <li class="j-step j-current reveal">
             <span class="j-year">2026–Present</span>
-            <div class="j-body"><p class="j-co">InMobi</p><h3>Compensation &amp; Revenue Operations</h3><p>Now applying that foundation across incentive strategy, policy governance, attainment operations, data and systems, automation and broader Revenue Operations execution.</p></div>
+            <div class="j-body"><p class="j-co">InMobi</p><h3>Compensation &amp; Revenue Operations</h3>
+              <p class="j-adds"><svg class="ico"><use href="#i-shield"/></svg>Governance, systems &amp; automation</p>
+              <span class="j-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
           </li>
         </ol>
       </div>
@@ -470,7 +566,7 @@
             <div class="tools-grid">
               <div class="tool-group reveal">
                 <h3>Compensation &amp; GTM Systems</h3>
-                <ul class="tags"><li>CaptivateIQ / CIQ</li><li>SPIFF</li><li>Salesforce</li></ul>
+                <ul class="tags"><li>CaptivateIQ / CIQ</li><li>Everstage</li><li>SPIFF</li><li>Salesforce</li></ul>
               </div>
               <div class="tool-group reveal">
                 <h3>Analytics &amp; Reporting</h3>

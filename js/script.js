@@ -221,6 +221,13 @@
     if (!tpl || !content) return false;
     content.innerHTML = "";
     content.appendChild(tpl.content.cloneNode(true));
+    // Show "Approach & Execution" bullets as a numbered step flow
+    content.querySelectorAll(".cs-sec").forEach(function (sec) {
+      var h = sec.querySelector("h3");
+      if (h && /Approach/.test(h.textContent)) {
+        sec.querySelectorAll("ul:not(.chips)").forEach(function (ul) { ul.classList.add("cs-steps"); });
+      }
+    });
     currentIndex = order.indexOf(id);
     if (panel) panel.scrollTop = 0;
     try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// or sandbox */ }
