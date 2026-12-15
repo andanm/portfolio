@@ -184,11 +184,28 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .orbit .core { fill: var(--bg); stroke: var(--accent); stroke-width: 1.2; }
 .orbit .core-label { font: 600 14px var(--font); fill: var(--ink); text-anchor: middle; letter-spacing: 0; }
-.orbit .node-dot { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
-.orbit .node-dot.is-on { fill: var(--accent); }
-.orbit .node-label { font: 500 12.5px var(--font); fill: var(--muted); }
+.orbit .node-dot { fill: var(--bg); stroke: var(--accent); stroke-width: 1.8; transition: fill .25s var(--ease), r .25s var(--ease); }
+.orbit .node-hit { fill: transparent; pointer-events: all; }
+.orbit .node-halo { fill: var(--accent-soft); stroke: none; opacity: 0; transition: opacity .25s var(--ease); }
+.orbit .node-label { font: 500 12.5px var(--font); fill: var(--muted); transition: fill .2s; }
 .orbit .node-num { font: 500 10px var(--mono); fill: var(--accent); }
-.orbit .node { opacity: 0; animation: fadeIn .6s var(--ease) forwards; }
+.orbit .node { opacity: 0; animation: fadeIn .6s var(--ease) forwards; cursor: pointer; outline: none; }
+.orbit .node:focus-visible .node-dot { fill: var(--accent); }
+.orbit .node:focus-visible .node-label { fill: var(--ink); }
+@media (hover: hover) {
+  .orbit .node:hover .node-dot { fill: var(--accent); }
+  .orbit .node:hover .node-label { fill: var(--ink); }
+}
+.orbit .node:focus-visible .node-halo { opacity: 1; stroke: var(--accent); stroke-width: 1; }
+.orbit .node.is-active .node-dot { fill: var(--accent); r: 8; }
+.orbit .node.is-active .node-halo { opacity: 1; }
+.orbit .node.is-active .node-label { fill: var(--ink); font-weight: 700; }
+.orbit-detail {
+  margin: -8px auto 0; max-width: 440px; min-height: 92px; text-align: center;
+  padding: 14px 18px; border-radius: var(--radius-sm); background: var(--accent-tint); border: 1px solid var(--line);
+}
+.orbit-detail-step { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.orbit-detail-text { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fadeIn { to { opacity: 1; } }
 
