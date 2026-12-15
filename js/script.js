@@ -96,29 +96,78 @@
     });
   }
 
-  /* ---------- 5. Hero visual: lifecycle nodes around the ring ---------- */
+  /* ---------- 5. Hero visual: interactive lifecycle ring ----------
+     Click / tap / keyboard-select a stage to show a one-line summary.
+     Edit the "stages" list to change labels or wording.            */
   function buildOrbit() {
     var group = doc.querySelector(".orbit .nodes");
     if (!group) return;
     var NS = "http://www.w3.org/2000/svg";
-    var labels = ["Strategy", "Revenue Targets", "GTM Planning", "Quotas", "Incentive Design", "Governance", "Data & Systems", "Payout & Reporting"];
+    var stages = [
+      { label: "Strategy",           core: ["Strategy", ""],           text: "Connect Sales Incentive Program design with GTM priorities and revenue objectives at InMobi." },
+      { label: "Revenue Targets",    core: ["Revenue", "Targets"],      text: "Aligned revenue targets, GTM capacity, quotas and compensation structures at Mindtickle." },
+      { label: "GTM Planning",       core: ["GTM", "Planning"],         text: "Led GTM capacity-planning and quota-deployment activities during fiscal planning cycles." },
+      { label: "Quotas",             core: ["Quotas", ""],              text: "Deployed quotas and analyzed historical attainment patterns to find structural plan improvements." },
+      { label: "Incentive Design",   core: ["Incentive", "Design"],     text: "Modelled incentive weightages across New Logo, Expansion and Hybrid seller roles, informed by SaaS benchmarks." },
+      { label: "Governance",         core: ["Governance", ""],          text: "Built SIP Terms & Conditions with Finance and Legal, strengthening governance and audit readiness." },
+      { label: "Data & Systems",     core: ["Data &", "Systems"],       text: "Define source-data requirements across Salesforce, reporting and compensation systems (CaptivateIQ, SPIFF)." },
+      { label: "Payout & Reporting", core: ["Payout &", "Reporting"],   text: "Validated commissions for 150+ sellers and built Power BI dashboards for payout and leadership reporting." }
+    ];
     var cx = 280, cy = 260, r = 175, lr = 196;
-    var dots = [];
+    var nodes = [];
+    var stepEl = doc.getElementById("orbit-step");
+    var textEl = doc.getElementById("orbit-text");
+    var core1 = doc.getElementById("core-l1");
+    var core2 = doc.getElementById("core-l2");
+    var autoTimer = null, active = -1;
 
-    labels.forEach(function (text, i) {
-      var angle = (-90 + i * (360 / labels.length)) * Math.PI / 180;
+    function select(i) {
+      active = i;
+      nodes.forEach(function (n, k) {
+        n.classList.toggle("is-active", k === i);
+        n.setAttribute("aria-pressed", String(k === i));
+      });
+      var st = stages[i];
+      if (stepEl) stepEl.textContent = "0" + (i + 1) + " · " + st.label;
+      if (textEl) textEl.textContent = st.text;
+      if (core1 && core2) {
+        core1.textContent = st.core[0];
+        core2.textContent = st.core[1];
+        // centre single-word labels vertically
+        core1.setAttribute("y", st.core[1] ? "254" : "265");
+      }
+    }
+
+    function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+
+    stages.forEach(function (st, i) {
+      var angle = (-90 + i * (360 / stages.length)) * Math.PI / 180;
       var x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
       var lx = cx + lr * Math.cos(angle), ly = cy + lr * Math.sin(angle);
       var cos = Math.cos(angle);
 
       var g = doc.createElementNS(NS, "g");
       g.setAttribute("class", "node");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", st.label);
+      g.setAttribute("aria-pressed", "false");
       g.style.animationDelay = (0.5 + i * 0.22) + "s";
 
+      var hit = doc.createElementNS(NS, "circle");      // large invisible tap target
+      hit.setAttribute("cx", x.toFixed(1)); hit.setAttribute("cy", y.toFixed(1)); hit.setAttribute("r", "26");
+      hit.setAttribute("class", "node-hit");
+      g.appendChild(hit);
+
+      var ring = doc.createElementNS(NS, "circle");     // halo on active
+      ring.setAttribute("cx", x.toFixed(1)); ring.setAttribute("cy", y.toFixed(1)); ring.setAttribute("r", "13");
+      ring.setAttribute("class", "node-halo");
+      g.appendChild(ring);
+
       var dot = doc.createElementNS(NS, "circle");
-      dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1)); dot.setAttribute("r", "6");
+      dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1)); dot.setAttribute("r", "6.5");
       dot.setAttribute("class", "node-dot");
-      g.appendChild(dot); dots.push(dot);
+      g.appendChild(dot);
 
       var anchor = Math.abs(cos) < 0.2 ? "middle" : (cos > 0 ? "start" : "end");
       var dy = Math.abs(cos) < 0.2 ? (Math.sin(angle) < 0 ? -10 : 22) : 4;
@@ -132,18 +181,29 @@
       var label = doc.createElementNS(NS, "text");
       label.setAttribute("x", lx.toFixed(1)); label.setAttribute("y", (ly + dy).toFixed(1));
       label.setAttribute("text-anchor", anchor); label.setAttribute("class", "node-label");
-      label.textContent = text;
+      label.textContent = st.label;
       g.appendChild(label);
 
+      g.addEventListener("click", function () { stopAuto(); select(i); });
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stopAuto(); select(i); }
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); stopAuto(); var n = (i + 1) % stages.length; select(n); nodes[n].focus(); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); stopAuto(); var p = (i - 1 + stages.length) % stages.length; select(p); nodes[p].focus(); }
+      });
+
       group.appendChild(g);
+      nodes.push(g);
     });
 
-    if (reduceMotion) { dots.forEach(function (d) { d.classList.add("is-on"); }); return; }
-    var current = 0;
-    setInterval(function () {
-      dots.forEach(function (d, i) { d.classList.toggle("is-on", i <= current); });
-      current = (current + 1) % (dots.length + 2);
-    }, 900);
+    // Gentle auto-tour until the visitor interacts (skipped for reduced motion)
+    if (!reduceMotion) {
+      var k = 0;
+      setTimeout(function () {
+        if (active !== -1) return;
+        select(0);
+        autoTimer = setInterval(function () { k = (k + 1) % stages.length; select(k); }, 3200);
+      }, 2400);
+    }
   }
   buildOrbit();
 
