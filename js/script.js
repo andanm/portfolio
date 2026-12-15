@@ -111,7 +111,7 @@
       { label: "Incentive Design",   core: ["Incentive", "Design"],     text: "Modelled incentive weightages across New Logo, Expansion and Hybrid seller roles, informed by SaaS benchmarks." },
       { label: "Governance",         core: ["Governance", ""],          text: "Built SIP Terms & Conditions with Finance and Legal, strengthening governance and audit readiness." },
       { label: "Data & Systems",     core: ["Data &", "Systems"],       text: "Define source-data requirements across Salesforce, reporting and compensation systems (CaptivateIQ, SPIFF)." },
-      { label: "Payout & Reporting", core: ["Payout &", "Reporting"],   text: "Validated commissions for 150+ sellers and built Power BI dashboards for payout and leadership reporting." }
+      { label: "Payout & Reporting", core: ["Payout &", "Reporting"],   text: "Supported 360+ sales professionals on comp plans across Kaseya, Mindtickle and InMobi, with Power BI payout reporting." }
     ];
     var cx = 280, cy = 260, r = 175, lr = 196;
     var nodes = [];
@@ -224,7 +224,7 @@
     // Show "Approach & Execution" bullets as a numbered step flow
     content.querySelectorAll(".cs-sec").forEach(function (sec) {
       var h = sec.querySelector("h3");
-      if (h && /Approach/.test(h.textContent)) {
+      if (h && /Approach|What I did/.test(h.textContent)) {
         sec.querySelectorAll("ul:not(.chips)").forEach(function (ul) { ul.classList.add("cs-steps"); });
       }
     });
@@ -263,7 +263,7 @@
   }
 
   triggers.forEach(function (btn) {
-    btn.addEventListener("click", function () { openCase(btn.getAttribute("data-case"), btn); });
+    btn.addEventListener("click", function (e) { e.preventDefault(); openCase(btn.getAttribute("data-case"), btn); });
   });
 
   if (modal) {
